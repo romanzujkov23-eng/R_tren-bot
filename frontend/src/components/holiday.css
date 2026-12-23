@@ -1,0 +1,43 @@
+/* всё лежит поверх экрана и не ловит нажатия; анимируются только transform и opacity */
+.ny { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.ny-flake {
+  position: absolute; top: -10px; border-radius: 50%; background: #8fb8e8; opacity: 0.55;
+  animation: ny-fall linear infinite;
+}
+:root[data-theme='dark'] .ny-flake { background: #fff; }
+@keyframes ny-fall { to { transform: translate3d(var(--drift), 105vh, 0); } }
+
+.ny-garland {
+  position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0;
+  display: flex; max-width: 36rem; margin: 0 auto;
+}
+.ny-garland span { flex: 1; height: 7px; border-bottom: 1.5px solid #4b7a5a; border-radius: 0 0 50% 50%; position: relative; }
+.ny-garland b {
+  position: absolute; left: calc(50% - 3.5px); top: 6px; width: 7px; height: 9px; border-radius: 50%;
+  box-shadow: 0 0 7px 1px currentColor; animation: ny-blink 2s ease-in-out infinite;
+}
+@keyframes ny-blink { 50% { opacity: 0.35; } }
+
+.ny-cat { position: absolute; width: 130px; }
+.ny-cat img { display: block; width: 100%; animation: ny-peek 2.2s cubic-bezier(.2,.9,.3,1) both; }
+.ny-cat-left { left: -6px; bottom: 28%; transform: rotate(75deg); }
+.ny-cat-right { right: -6px; top: 24%; transform: rotate(-75deg); }
+.ny-cat-corner-left { left: -4px; bottom: 104px; transform: rotate(40deg); }
+.ny-cat-corner-right { right: -4px; bottom: 104px; transform: rotate(-40deg); }
+/* быстро выскочил, замер, спрятался */
+@keyframes ny-peek {
+  0% { transform: translateY(120%); }
+  14%, 72% { transform: translateY(10%); }
+  100% { transform: translateY(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-flake { display: none; }
+  .ny-garland b { animation: none; }
+}
+
+/* снежная шапка на главных кнопках и карточке следующей тренировки */
+:root[data-holiday='on'] .snowy::before {
+  content: ''; position: absolute; left: 10px; right: 10px; top: -5px; height: 13px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='13'%3E%3Cpath fill='%23fff' stroke='%23b4d0f0' stroke-width='.8' d='M0 6C6 1 14 1 20 4S34 0 44 3s18 0 26 2 14-1 18 1c-3 4-7 1-10 2s-2 5-6 4-2-4-7-4-9 2-14 1-4 3-8 2-3-3-8-3-9 3-14 1-4 1-9 0S3 8 0 6Z'/%3E%3C/svg%3E") repeat-x;
+}
