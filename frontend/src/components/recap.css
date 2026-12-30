@@ -1,0 +1,15 @@
+.rc-up { animation: rc-up 0.5s ease-out both; }
+@keyframes rc-up { from { opacity: 0; transform: translateY(18px); } }
+.rc-flake { position: absolute; top: -10px; border-radius: 50%; background: #fff; opacity: 0.55; animation: rc-fall linear infinite; }
+@keyframes rc-fall { to { transform: translate3d(14px, 105vh, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .rc-up { animation: none; }
+  .rc-flake { display: none; }
+}
+/* низкий экран: всё чуть меньше, чтобы помещалось без прокрутки */
+@media (max-height: 700px) {
+  .rc-row.rc-up { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  .rc-row .rc-bar { display: none; }
+  [role="dialog"] .overflow-y-auto { gap: 0.5rem; }
+  .rc-up .rc-big { font-size: 60px; }
+}
